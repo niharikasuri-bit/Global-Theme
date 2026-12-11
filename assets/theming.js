@@ -22,8 +22,8 @@
     /* Horizon: radius scale starts at Radius 2 (6px); Radius 3 = 8, Radius 5 = 12. No pills. */
     rounded: { name: 'Rounded', btn: 6, toggle: 6, tag: 6, cb: 6, input: 6, upload: 6, alert: 8, toast: 8, callout: 8, acc: 8, seltag: 6, lg: 12, footer: 12, nav: 12, otp: 6, tooltip: 8, panel: 8, menu: 8, sheet: 12, chip: 6, tab: 6 },
     pill:    { name: 'Pill',    btn: 9999, toggle: 9999, tag: 9999, cb: 8, input: 6, upload: 8, alert: 8, toast: 8, callout: 8, acc: 8, seltag: 8, lg: 12, footer: 12, nav: 12, otp: 8, tooltip: 8, panel: 8, menu: 8, sheet: 12, chip: 9999, tab: 8 },
-    /* eGov Global (lnp.egov.org.in tokens): 8px buttons, fields and chips (--r-sm), 16px cards and panels (--r-lg), pill tags (--r-pill). */
-    soft:    { name: 'Soft',    btn: 8, toggle: 8, tag: 9999, cb: 6, input: 6, upload: 8, alert: 8, toast: 8, callout: 8, acc: 8, seltag: 8, lg: 16, footer: 16, nav: 16, otp: 8, tooltip: 8, panel: 8, menu: 8, sheet: 16, chip: 8, tab: 8 }
+    /* eGov Global (lnp.egov.org.in tokens): 8px buttons, fields, chips and tags, 16px cards and panels. No pills. */
+    soft:    { name: 'Soft',    btn: 8, toggle: 8, tag: 8, cb: 6, input: 6, upload: 8, alert: 8, toast: 8, callout: 8, acc: 8, seltag: 8, lg: 16, footer: 16, nav: 16, otp: 8, tooltip: 8, panel: 8, menu: 8, sheet: 16, chip: 8, tab: 8 }
   };
   var RADIUS_KEYS = ['btn', 'toggle', 'tag', 'cb', 'input', 'upload', 'alert', 'toast', 'callout', 'acc', 'seltag', 'lg', 'footer', 'nav', 'otp', 'tooltip', 'panel', 'menu', 'sheet', 'chip', 'tab'];
   var THEMES = [
@@ -308,16 +308,21 @@
       }
     },
     accordion: {
-      tokens: [],
+      tokens: [['Title icon (optional, beside the title)', 'icon']],
       radius: [['Accordion section corners', 'acc']],
       font: 'Title and content text',
       html: function () {
-        /* Same as the main Accordion image (measured): no icon, 16px bold title, inset divider, 16px grey body, 24px padding */
-        return '<div class="thm-acc" style="width:828px;max-width:100%">' +
+        /* Same as the main Accordion image (measured): no icon, 16px bold title, inset divider, 16px grey body, 24px padding.
+           Below it, the same accordion collapsed with the optional title icon. */
+        return '<div style="width:828px;max-width:100%"><div class="thm-acc">' +
           '<div class="thm-acc-head" style="border:0;padding:28px 24px 26px;gap:16px"><b style="font-size:16px;color:var(--txt)">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</b>' +
           '<span style="display:inline-flex;color:var(--txt)">' + I.chevron.replace('width="20" height="20"', 'width="24" height="24"') + '</span></div>' +
           '<div style="height:1px;background:#D6D5D4;margin:0 24px"></div>' +
-          '<div class="thm-acc-body" style="padding:24px 24px 26px;font-size:16px;line-height:1.37;color:var(--txt2b)">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</div></div>';
+          '<div class="thm-acc-body" style="padding:24px 24px 26px;font-size:16px;line-height:1.37;color:var(--txt2b)">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</div></div>' +
+          /* With the optional icon beside the title (collapsed) */
+          '<div class="thm-acc" style="margin-top:16px">' +
+          '<div class="thm-acc-head" style="border:0;padding:24px;gap:16px"><span class="thm-icon" style="display:inline-flex">' + I.doc + '</span><b style="font-size:16px;color:var(--txt)">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</b>' +
+          '<span style="display:inline-flex;color:var(--txt);transform:rotate(-90deg)">' + I.chevron.replace('width="20" height="20"', 'width="24" height="24"') + '</span></div></div></div>';
       }
     },
     callout: {

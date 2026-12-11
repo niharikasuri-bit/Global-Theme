@@ -30,7 +30,7 @@
     'selection-tags': 'Selection Tags', 'side-nav': 'Side Nav', 'side-panel': 'Side Panel', 'stepper': 'Stepper', 'switch': 'Switch',
     'tabs': 'Tabs', 'tags': 'Tags', 'timeline': 'Timeline', 'toast': 'Toast', 'toggles': 'Toggles', 'tooltip': 'Tooltip'
   };
-  var INTRO = 'eGov Global uses the eGov Global brand palette the way lnp.egov.org.in does: bright eGov Orange buttons and selected states, with Primary 2 navy for button text, outlines, links and focus. It pairs the clean DM Sans typeface with soft corners: gently rounded buttons, fields and chips, larger rounded cards and pill-shaped tags.';
+  var INTRO = 'eGov Global uses the eGov Global brand palette the way lnp.egov.org.in does: bright eGov Orange buttons and selected states, with Primary 2 navy for button text, outlines, links and focus. It pairs the clean DM Sans typeface with soft corners: gently rounded buttons, fields, chips and tags, with larger rounded cards.';
   var PALETTE = [
     { id: 'main', title: 'Main Color Palette', colors: [['Primary 1', T.p1], ['Primary 2', T.p2], ['Primary 1 bg', T.p1bg]].concat(T.p2bg ? [['Primary 2 bg', T.p2bg]] : []) },
     { id: 'text', title: 'Text', colors: [['Primary', '#363636'], ['Secondary', '#6B6B6B'], ['Disabled', '#C5C5C5']] },

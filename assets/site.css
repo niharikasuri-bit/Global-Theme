@@ -133,3 +133,10 @@ h1 + .otp { margin-top: 32px; }
   .layout { grid-template-columns: 1fr; padding: 0 16px; gap: 0; }
   .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid #E5E7EB; padding: 12px 0; }
 }
+
+/* Home: download design.md */
+.lead + .actions { margin-top: -24px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 40px; }
+.btn-dl { display: inline-flex; align-items: center; gap: 8px; background: #0E165D; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 12px 20px; border-radius: 10px; }
+.btn-dl:hover { background: #1B2478; text-decoration: underline; }
+.dl-note { color: #4B5563; font-size: 14px; }

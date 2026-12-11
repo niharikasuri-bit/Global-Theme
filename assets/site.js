@@ -113,6 +113,9 @@
   var html = '';
   if (PAGE === 'home') {
     html = head([['Home', '#']], 'eGov Global', INTRO) +
+      '<div class="actions"><a class="btn-dl" href="' + href('design.md') + '" download="design.md">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        'Download design.md</a><span class="dl-note">Colours, typography, radius and every component’s tokens, as Markdown.</span></div>' +
       section('theme-preview', 'Theme Preview', previewRows()) +
       section('at-a-glance', 'At a Glance',
         '<dl class="glance"><div><dt>Colors</dt><dd class="dots">' + [T.p1, T.p2, T.p1bg, T.p2bg].map(function (h) { return '<i style="background:' + h + '"></i>'; }).join('') + '</dd></div>' +
@@ -189,7 +192,7 @@
     box.innerHTML = '<h2 class="otp-h" id="otp-h">On this page</h2><ul>' + Array.prototype.map.call(hs, function (sec) {
       return '<li><a href="#' + sec.id + '">' + sec.querySelector('h2').textContent + '</a></li>';
     }).join('') + '</ul>';
-    var after = main.querySelector('.lead') || main.querySelector('h1');
+    var after = main.querySelector('.actions') || main.querySelector('.lead') || main.querySelector('h1');
     after.parentNode.insertBefore(box, after.nextSibling);
   }
 

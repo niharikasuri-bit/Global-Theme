@@ -180,23 +180,18 @@
   }
   if (main.querySelector('.comp-thumb-in')) { fitThumbs(); document.fonts.ready.then(fitThumbs); window.addEventListener('resize', fitThumbs); }
 
-  /* ── On this page ─────────────────────────────────────────────────────── */
-  var toc = document.getElementById('toc');
+  /* ── On this page: a grey box at the top of the content, as on the design-system site ── */
   var hs = main.querySelectorAll('section.sec');
-  if (toc && hs.length) {
-    toc.innerHTML = '<p class="toc-h">On this page</p><ul>' + Array.prototype.map.call(hs, function (s) {
-      return '<li><a href="#' + s.id + '">' + s.querySelector('h2').textContent + '</a></li>';
+  if (hs.length) {
+    var box = document.createElement('nav');
+    box.className = 'otp';
+    box.setAttribute('aria-labelledby', 'otp-h');
+    box.innerHTML = '<h2 class="otp-h" id="otp-h">On this page</h2><ul>' + Array.prototype.map.call(hs, function (sec) {
+      return '<li><a href="#' + sec.id + '">' + sec.querySelector('h2').textContent + '</a></li>';
     }).join('') + '</ul>';
-    var links = toc.querySelectorAll('a');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
-        });
-      }, { rootMargin: '-80px 0px -70% 0px' });
-      Array.prototype.forEach.call(hs, function (s) { io.observe(s); });
-    }
-  } else if (toc) toc.remove();
+    var after = main.querySelector('.lead') || main.querySelector('h1');
+    after.parentNode.insertBefore(box, after.nextSibling);
+  }
 
   /* ── Component page: playground, accessibility check, theme tokens ───── */
   var mountEl = main.querySelector('[data-theming]');
